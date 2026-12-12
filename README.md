@@ -5,9 +5,6 @@ Implementação do **Desafio 3 – Máquina de Estados**, do processo seletivo d
 ## Objetivo
 Decidir a ação do robô a cada passo, usando as informações interpretadas sobre a bola e sobre uma possível queda.
 
-## Tipo de máquina escolhido
-Foi utilizada uma **máquina de estados finitos (FSM)**. A decisão é organizada por prioridades e mantém o estado e o tempo de espera após a recuperação.
-
 ## Comportamentos implementados
 - `levantar_frente`: quando o robô está caído de frente.
 - `levantar_costas`: quando o robô está caído de costas.
@@ -32,18 +29,59 @@ A queda tem prioridade sobre os demais comportamentos. Depois que o robô volta 
     └── teste_cenarios.txt
 ```
 
-## Como executar
-No terminal, dentro desta pasta:
+## Como baixar e preparar
+
+É necessário ter Python 3 e Git instalados. No terminal, execute:
+
+```powershell
+git clone https://github.com/augustofrra/desafio3-EDROM.git
+cd desafio3-EDROM
+```
+
+(Opcional, recomendado) crie e ative um ambiente virtual:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Instale as dependências:
 
 ```powershell
 python -m pip install -r requirements.txt
+```
+
+## Como executar o Desafio 3
+
+O arquivo de cenários está compactado para reduzir o tamanho do repositório. Primeiro, extraia o CSV:
+
+```powershell
 python preparar_dados.py
+```
+
+Depois, execute o avaliador:
+
+```powershell
 python conferir.py 3
 ```
 
-O arquivo de cenários está compactado para reduzir o tamanho do repositório. O script `preparar_dados.py` o extrai para o CSV esperado pelo avaliador.
+O comando deve ser executado na raiz do repositório, isto é, na pasta `desafio3-EDROM`. O avaliador carrega automaticamente `modelos/desafio3_maquina.py` e lê os cenários em `dados/cenarios_maquina.csv`.
 
-## Resultado
+### Outros comandos úteis
+
+Atualizar o repositório local com as alterações mais recentes:
+
+```powershell
+git pull
+```
+
+Executar o avaliador novamente após alterar o modelo:
+
+```powershell
+python conferir.py 3
+```
+
+## Resultado registrado
 Nos cinco cenários fornecidos, a solução obteve **100,0% dos passos corretos**. Todos os cenários foram marcados como `OK`. O registro está em `resultados/teste_cenarios.txt`.
 
 ## Limitações conhecidas
