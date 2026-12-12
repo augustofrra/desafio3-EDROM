@@ -158,4 +158,5 @@ if __name__ == '__main__':
     a = ap.parse_args()
     sys.path.insert(0, str(a.modelos))
     nomes = {1: 'desafio1_bola', 2: 'desafio2_queda', 3: 'desafio3_maquina', 4: 'desafio4_papeis', 5: 'desafio5_quatro'}
+    modulo = importlib.import_module(nomes[a.desafio])
     {1: desafio1, 2: desafio2, 3: desafio3, 4: desafio4, 5: desafio5}[a.desafio](a.dados, modulo)
